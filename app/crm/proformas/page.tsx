@@ -5,9 +5,10 @@ import SidebarLayout from '../components/SidebarLayout';
 import { supabase } from '@/lib/supabase';
 import { 
   FileText, Search, Printer, Pencil, Trash2, X, Eye, 
-  ArrowLeft, Download, RefreshCw, Calendar, DollarSign, User, Briefcase, MessageCircle, ExternalLink, ShieldAlert
+  ArrowLeft, Download, RefreshCw, Calendar, DollarSign, User, Briefcase, MessageCircle, ExternalLink, ShieldAlert, Receipt
 } from 'lucide-react';
 import Link from 'next/link';
+import { APCR_EMISOR, openProformaInAureo } from '@/lib/aureo-bridge';
 
 const PRODUCTION_STATUSES = [
   "IMPRESION DE STANCIL",
@@ -98,14 +99,7 @@ export default function ProformasPage() {
   const [activeTag, setActiveTag] = useState<string>('all');
   const [selectedProforma, setSelectedProforma] = useState<Proforma | null>(null);
 
-  const emisor = {
-    name: "YULIAN MARIA SANDOVAL JIMENEZ",
-    businessName: "ALFOMBRAS PERSONALIZADAS DE COSTA RICA",
-    id: "2-0643-0221",
-    activity: "1393.0",
-    email: "ventas@apcr.online",
-    phone: "6063-8062"
-  };
+  const emisor = APCR_EMISOR;
 
   useEffect(() => {
     fetchProformas();
@@ -566,6 +560,13 @@ ${pdfLink}
                       </td>
                       <td className="p-4 text-right">
                         <div className="flex justify-end gap-1.5" onClick={e => e.stopPropagation()}>
+                          <button
+                            onClick={() => openProformaInAureo({ proformaNumber: proforma.proforma_number, client: proforma.crm_users, items: proforma.items })}
+                            className="p-2 text-teal-600 hover:text-teal-700 hover:bg-teal-50 dark:hover:bg-teal-950/30 rounded-lg transition-colors"
+                            title="Facturar en Aureo (Hacienda v4.4)"
+                          >
+                            <Receipt className="w-4 h-4" />
+                          </button>
                           <button 
                             onClick={(e) => sendWhatsAppForProforma(proforma, e)}
                             className="p-2 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-lg transition-colors"
@@ -628,7 +629,15 @@ ${pdfLink}
                   <FileText className="w-5 h-5 text-amber-500" />
                   <span className="font-bold text-slate-800 dark:text-slate-100">Proforma N° {selectedProforma.proforma_number}</span>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => openProformaInAureo({ proformaNumber: selectedProforma.proforma_number, client: selectedProforma.crm_users, items: selectedProforma.items })}
+                    className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md flex items-center gap-2 transition-all hover:scale-105"
+                    title="Abrir esta proforma precargada en Aureo Contable CR para emitir ante Hacienda v4.4"
+                  >
+                    <Receipt className="w-4 h-4" />
+                    Facturar en Aureo
+                  </button>
                   <button 
                     onClick={() => sendWhatsAppForProforma(selectedProforma)}
                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md flex items-center gap-2 transition-all hover:scale-105"

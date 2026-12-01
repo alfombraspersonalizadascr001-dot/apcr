@@ -50,6 +50,7 @@ import {
   DollarSign,
   CreditCard,
   Printer,
+  Receipt,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,6 +58,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import SidebarLayout from "../components/SidebarLayout";
 import { logout } from "@/lib/storage";
+import { APCR_EMISOR, openProformaInAureo } from "@/lib/aureo-bridge";
 import * as XLSX from "xlsx";
 import {
   DndContext,
@@ -82,14 +84,7 @@ function cn(...inputs: (string | boolean | undefined | null)[]) {
   return inputs.filter(Boolean).join(" ");
 }
 
-const emisor = {
-  name: "YULIAN MARIA SANDOVAL JIMENEZ",
-  businessName: "ALFOMBRAS PERSONALIZADAS DE COSTA RICA",
-  id: "2-0643-0221",
-  activity: "1393.0",
-  email: "ventas@apcr.online",
-  phone: "6063-8062"
-};
+const emisor = APCR_EMISOR;
 
 function numeroALetras(num: number): string {
   if (!num || isNaN(num)) return 'CERO COLONES';
@@ -377,7 +372,7 @@ const ReceiptModal = ({
                 Documento Digital Emitido Oficialmente
               </p>
               <p className="text-[10px] text-slate-400 mt-2">
-                Alfombras Personalizadas de Costa Rica (Cédula: 2-0643-0221)
+                Alfombras Personalizadas de Costa Rica (Cédula: 1-1145-0993)
               </p>
             </div>
           </div>
@@ -3590,6 +3585,16 @@ function AdminDashboardInternal() {
                   >
                     <MessageCircle className="w-4 h-4" />
                     Enviar WhatsApp
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openProformaInAureo({ proformaNumber: viewingProforma.proforma_number, client: selectedClient, items: viewingProforma.items })}
+                    className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md flex items-center gap-2 transition-all hover:scale-105"
+                    title="Abrir esta proforma precargada en Aureo Contable CR para emitir ante Hacienda v4.4"
+                  >
+                    <Receipt className="w-4 h-4" />
+                    Facturar en Aureo
                   </button>
 
                   <button 

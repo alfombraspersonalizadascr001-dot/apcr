@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Calculator, Copy, Plus, Trash2, Printer, ArrowLeft, User, Users, MapPin, FileText, MessageSquare, MessageCircle, Settings, Sun, Moon } from 'lucide-react';
+import { Calculator, Copy, Plus, Trash2, Printer, ArrowLeft, User, Users, MapPin, FileText, MessageSquare, MessageCircle, Settings, Sun, Moon, Receipt } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { APCR_EMISOR, openProformaInAureo } from '@/lib/aureo-bridge';
 
 import { cn } from "@/lib/utils";
 import SidebarLayout from "../components/SidebarLayout";
@@ -52,15 +53,7 @@ interface ClientData {
 
 export default function CotizadorPage() {
     // --- ESTADO GLOBAL ---
-    const emisor = {
-        name: "YULIAN MARIA SANDOVAL JIMENEZ",
-        businessName: "ALFOMBRAS PERSONALIZADAS DE COSTA RICA",
-        id: "2-0643-0221",
-        activity: "1393.0",
-        email: "ventas@apcr.online",
-        phone: "6063-8062",
-        address: ""
-    };
+    const emisor = APCR_EMISOR;
 
     // Configuración
     const [pricePerM2, setPricePerM2] = useState(66000);
@@ -760,6 +753,13 @@ ${pdfLink}
                                 <Plus className="w-4 h-4" /> Nueva Cotización
                             </button>
                         )}
+                        <button
+                            onClick={() => openProformaInAureo({ proformaNumber, paymentMethodLabel: paymentMethod, taxRatePct: Math.round(ivaRate * 100), client, items })}
+                            className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm flex items-center gap-2 font-bold shadow-lg shadow-teal-600/20 transition-all hover:scale-105 active:scale-95"
+                            title="Abrir esta cotización precargada en Aureo Contable CR para emitir ante Hacienda v4.4"
+                        >
+                            <Receipt className="w-4 h-4" /> Facturar en Aureo
+                        </button>
                         <button
                             onClick={sendWhatsAppQuotation}
                             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm flex items-center gap-2 font-bold shadow-lg shadow-emerald-600/20 transition-all hover:scale-105 active:scale-95"

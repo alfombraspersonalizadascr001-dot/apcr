@@ -2403,7 +2403,7 @@ function ClientPortalView({ activeTab, onTabChange, isDark }: ClientPortalViewPr
                   Comprobante Oficial Emitido Digitalmente
                 </p>
                 <p className="text-[9px] text-slate-400 mt-1">
-                  Alfombras Personalizadas de Costa Rica (Cédula: 2-0643-0221)
+                  Alfombras Personalizadas de Costa Rica (Cédula: 1-1145-0993)
                 </p>
               </div>
             </div>

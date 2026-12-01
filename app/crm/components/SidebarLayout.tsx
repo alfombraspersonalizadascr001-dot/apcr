@@ -7,7 +7,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { 
   Users, Calculator, Globe, Book, MessageCircle, MessageSquare,
   BarChart3, Mail, Calendar, LogOut, Settings, Package,
-  Sun, Moon, Layers, FileText, Menu, X, SlidersHorizontal, Sparkles
+  Sun, Moon, Layers, FileText, Menu, X, SlidersHorizontal, Sparkles, Receipt
 } from 'lucide-react';
 import { cn } from "@/lib/utils";
 
@@ -190,6 +190,13 @@ export default function SidebarLayout({
         label="Cotizaciones" 
         href="/crm/proformas" 
         active={currentModule === 'proformas'} 
+        onClick={isMobile ? () => setMobileMenuOpen(false) : undefined}
+      />
+
+      <NavItem 
+        icon={<Receipt className="w-4 h-4 text-teal-600" />} 
+        label="Aureo Facturación" 
+        href="https://aureo.gazestudio.dev/facturar" 
         onClick={isMobile ? () => setMobileMenuOpen(false) : undefined}
       />
 
